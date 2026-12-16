@@ -1,0 +1,7 @@
+# Learned modes decoded directly without mode anchoring (rescaled to the real
+# embedding norm).
+inherit: no_anchor_flickr_100.yaml
+refine:
+  source: learned_mode
+output:
+  save_path: runs/ablation/no_anchor_direct_flickr_100

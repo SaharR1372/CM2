@@ -1,0 +1,8 @@
+# Optimizer-only ablation of mode anchoring: the anchored arm's bank initialisation
+# scale and learning-rate scaling, without the L_anc term.
+inherit: ../cm2/coco_100.yaml
+loss:
+  anchor_lambda: 0.0
+  anchor_optim_only: true
+output:
+  save_path: runs/ablation/anchor_optim_only_coco_100

@@ -1,0 +1,9 @@
+# PDS baseline: per-modality k-means, paired by Hungarian on the co-occurrence table.
+# Choi et al., "Multimodal Dataset Distillation Made Simple by Prototype-Guided Data
+# Synthesis", ICLR 2026.
+inherit: ../base.yaml
+modes:
+  method: kmeans
+  cluster_method: kmeans
+output:
+  save_path: runs/pds

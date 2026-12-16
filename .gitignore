@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# Large or regenerable artifacts
+#
+# Leading slashes anchor to the repository root, so the cm2/data/ package is
+# still tracked. Note that gitignore has no inline comments: a trailing "#" is
+# part of the pattern, not a comment.
+# ---------------------------------------------------------------------------
+
+# CLIP embedding cache, mode banks, decoded PNGs (~11 GB)
+/data/
+# Flickr30K and MS-COCO; not ours to redistribute
+/datasets/
+# per-run logs and results.json
+/runs/
+
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+
+# ---------------------------------------------------------------------------
+# Not part of the code release
+# ---------------------------------------------------------------------------
+
+# local material, not part of the code release
+/private/
+CLAUDE.md
+.claude/
+
+*.zip
+*.tar.gz
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/
+.DS_Store
+*.swp

@@ -1,0 +1,6 @@
+# The swapped objective alone: L_CM removed (lambda_mode = 0), no anchoring.
+inherit: no_anchor_flickr_500.yaml
+loss:
+  cm_lambda: 0.0
+output:
+  save_path: runs/ablation/swap_only_flickr_500

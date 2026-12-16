@@ -1,0 +1,16 @@
+# CM-squared: cross-modal swapped prediction over two mode banks, the mode-level
+# contrastive term, and mode anchoring. The learned modes are decoded directly.
+inherit: ../base.yaml
+modes:
+  method: xmodal
+  shared_init: true
+loss:
+  cm_lambda: 1.0
+  cm_temperature: 0.1
+  cm_warmup: 10
+  cm_negatives: true
+  anchor_lambda: 1.0
+refine:
+  source: learned_mode
+output:
+  save_path: runs/cm2

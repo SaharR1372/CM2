@@ -1,0 +1,6 @@
+# L_CM with the off-diagonal negatives dropped (positives only), no anchoring.
+inherit: no_anchor_coco_500.yaml
+loss:
+  cm_negatives: false
+output:
+  save_path: runs/ablation/cm_positives_only_coco_500

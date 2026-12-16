@@ -1,0 +1,6 @@
+# Learned modes paired the PDS way (post-hoc Hungarian) instead of by a shared index.
+inherit: no_anchor_flickr_500.yaml
+modes:
+  method: dual
+output:
+  save_path: runs/ablation/learned_modes_hungarian_flickr_500

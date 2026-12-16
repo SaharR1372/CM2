@@ -1,0 +1,103 @@
+# Defaults shared by every configuration in this directory.
+#
+# Not runnable on its own -- it names no dataset budget of interest -- but everything
+# else inherits from it, directly or through a method base, so a value set here is what
+# a config gets when it stays silent.
+
+data:
+  dataset: flickr             # flickr | coco
+  data_root: ./datasets/Flickr30k/
+  embed_path: ./data/embed/
+  num_pairs: 500              # K -- the number of modes and the distilled-set size
+  rm_ratio: 0.2               # rho -- fraction of weakest-aligned pairs dropped, giving D_rho
+
+modes:
+  method: xmodal              # kmeans | dual | xmodal
+  cluster_method: kmeans      # kmeans miner only: kmeans | gmm
+  image_cluster_method: null  # per-modality override; null = cluster_method
+  text_cluster_method: null
+  cluster_seed: 42
+  iters: 1000                 # online-clustering steps
+  lr: 0.01                    # AdamW learning rate on the mode banks
+  temperature: 0.1            # tau in the swap loss softmax
+  sinkhorn_eps: 0.05
+  sinkhorn_iters: 3
+  log_every: 50
+  shared_init: true           # xmodal: start C^T as a copy of C^I
+  mixup_alpha: 1.0            # dual only
+
+loss:
+  cm_lambda: 1.0              # weight of the mode-level contrastive term L_CM; 0 removes it
+  cm_temperature: 0.1
+  cm_warmup: 10               # swap-only steps before L_CM is switched on
+  cm_negatives: true          # false keeps only the positive term (ablation)
+  # L_anc (mode anchoring): pull each mode toward the raw-scale centroid of the samples
+  # it owns, so the bank is directly decodable. 0.0 disables it. The method
+  # (configs/cm2/) sets it to 1.0 together with `refine.source: learned_mode`.
+  anchor_lambda: 0.0
+  # Ablation only: apply the anchored bank initialisation and learning-rate scaling
+  # without the L_anc term.
+  anchor_optim_only: false
+
+refine:
+  # How a trained mode bank becomes the pairs that get decoded.
+  # See cm2/modes/refine.py for the readout and fallback options.
+  readout: argmax             # argmax | sinkhorn
+  fallback: prototype         # prototype | cascade | paired
+  sinkhorn_iters: 30
+  # What gets decoded.  'cell_mean' is the agreement-cell replacement: each mode is
+  # replaced by the mean embedding of the samples both modalities assign to it.
+  # 'learned_mode' decodes the learned mode itself, paired with loss.anchor_lambda > 0
+  # so the bank carries a scale of its own.  Without the anchoring term a learned mode
+  # is unit-norm and is instead rescaled to the real embedding norm before decoding.
+  source: cell_mean           # cell_mean | learned_mode
+
+synth:
+  # One decoder seed for every method, so that comparisons share the decoder's sampling
+  # noise. `per_index` gives pair i its own generator seeded decode_seed + i;
+  # `global_stream` uses a single global CUDA RNG stream, as the PDS code does.
+  decode_seed: 7
+  seed_mode: per_index        # per_index | global_stream
+  infer_num_steps: 100
+  guidance_scale: 5
+  noise_level: 10
+  image_size: 224
+
+model:
+  image_encoder: clip         # encoder used for distillation-time embeddings
+  text_encoder: clip
+  clip_model_id: openai/clip-vit-large-patch14
+  text_embed_dim: 0           # 0 = 768 (CLIP ViT-L/14); set for a wider text encoder
+  image_pretrained: true
+  text_pretrained: true
+  image_trainable: false      # frozen backbone -- this is the PDS protocol
+  text_trainable: false
+  normalize_embedding: false
+
+eval:
+  image_encoders: [nf_resnet50, vit]   # backbones unseen during distillation
+  num_eval: 5                 # downstream runs per backbone; the reported std is over these
+  # Checkpoint selection. test_best follows the PDS evaluation code: the best of 11
+  # downstream checkpoints on the test split, used for comparison with numbers reported
+  # under the PDS protocol. val_best selects on the Karpathy validation split and
+  # evaluates test once. Same optimizer and schedule; compare methods only under one rule.
+  # To re-score an existing distilled set with validation selection:
+  #   python evaluate.py --config <cfg> --set eval.selection=val_best output.save_path=<dir>
+  selection: test_best        # test_best | val_best
+  # global_stream draws downstream seeds from the global RNG stream, as the PDS code
+  # does; explicit seeds run i with seed_base + i.
+  seed_mode: global_stream    # global_stream | explicit
+  seed_base: 0
+  # Reuse the frozen backbone's image features across checkpoints and runs.
+  cache_image_features: false
+  epochs: 100
+  lr_txt: 0.2
+  batch_train: 128
+
+output:
+  save_path: runs/base
+  # Root for mode banks and decoded PNGs.
+  artifact_root: data
+
+distill_seed: 42              # mode init and view sampling; distinct from the eval seeds
+gpu_id: 0

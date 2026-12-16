@@ -1,0 +1,8 @@
+# CM-squared without mode anchoring (agreement-cell refinement).
+inherit: _no_anchor.yaml
+data:
+  dataset: coco
+  data_root: ./datasets/COCO/
+  num_pairs: 500
+output:
+  save_path: runs/ablation/no_anchor_coco_500

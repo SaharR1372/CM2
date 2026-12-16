@@ -1,0 +1,7 @@
+inherit: _base.yaml
+data:
+  dataset: coco
+  data_root: ./datasets/COCO/
+  num_pairs: 300
+output:
+  save_path: runs/cm2/coco_300

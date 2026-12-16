@@ -1,0 +1,7 @@
+inherit: _base.yaml
+data:
+  dataset: flickr
+  data_root: ./datasets/Flickr30k/
+  num_pairs: 500
+output:
+  save_path: runs/cm2/flickr_500

@@ -1,0 +1,9 @@
+# Ablation base: CM-squared without mode anchoring. The modes stay unit-norm and are
+# replaced by their agreement-cell means before decoding.
+inherit: ../cm2/_base.yaml
+loss:
+  anchor_lambda: 0.0
+refine:
+  source: cell_mean
+output:
+  save_path: runs/ablation
